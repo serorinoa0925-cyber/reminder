@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>
 // 1回目は追加用の画面を出し、2回目から（ホーム画面のアイコン）はそのままアプリへ。画面を出し直すときは住所に ?add
-if(!location.search.includes("add") && (location.hash === "#go" || navigator.standalone || localStorage.getItem("seen")))
+if(location.hash === "#go" || (!location.search.includes("add") && (navigator.standalone || localStorage.getItem("seen"))))
   location.replace("https://claude.ai/artifact/2RoBYFDrUWYQ1Gpm6H7Crx");
 else{ try{ localStorage.setItem("seen","1") }catch(e){} history.replaceState(null, "", location.search + "#go") }
 </script>
