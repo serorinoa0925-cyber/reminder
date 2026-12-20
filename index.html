@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <script>
-// 追加するときは住所に #go を付けて見せる。#go（ホーム画面のアイコン）で開いたら、そのままアプリへ
-if(location.hash === "#go" || navigator.standalone) location.replace("https://claude.ai/artifact/2RoBYFDrUWYQ1Gpm6H7Crx");
-else history.replaceState(null, "", "#go");
+// 1回目は追加用の画面を出し、2回目から（ホーム画面のアイコン）はそのままアプリへ。画面を出し直すときは住所に ?add
+if(!location.search.includes("add") && (location.hash === "#go" || navigator.standalone || localStorage.getItem("seen")))
+  location.replace("https://claude.ai/artifact/2RoBYFDrUWYQ1Gpm6H7Crx");
+else{ try{ localStorage.setItem("seen","1") }catch(e){} history.replaceState(null, "", location.search + "#go") }
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
@@ -27,6 +28,6 @@ p{margin:0;font-size:13px;color:#8a8a8e}
 <img src="apple-touch-icon.png" alt="">
 <h1>リマインダー</h1>
 <a href="https://claude.ai/artifact/2RoBYFDrUWYQ1Gpm6H7Crx">開く</a>
-<p>ホーム画面に追加：Safari の「共有」→「ホーム画面に追加」</p>
+<p>新しい版：このまま「共有」→「ホーム画面に追加」。次からは直接開きます</p>
 </body>
 </html>
