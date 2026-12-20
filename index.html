@@ -2,6 +2,11 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<script>
+// 追加するときは住所に #go を付けて見せる。#go（ホーム画面のアイコン）で開いたら、そのままアプリへ
+if(location.hash === "#go" || navigator.standalone) location.replace("https://claude.ai/artifact/2RoBYFDrUWYQ1Gpm6H7Crx");
+else history.replaceState(null, "", "#go");
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>リマインダー</title>
